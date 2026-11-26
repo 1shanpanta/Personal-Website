@@ -1,11 +1,10 @@
 import type { IconType } from "react-icons";
-import { FaGithub, FaXTwitter } from "react-icons/fa6";
+import { FaGithub } from "react-icons/fa6";
 import { SOCIALS, type SocialKey } from "@/lib/content";
 
 /** One icon set for every glyph, so they share a weight. */
 const ICONS: Record<SocialKey, IconType> = {
   github: FaGithub,
-  x: FaXTwitter,
 };
 
 /** Glyphs set at the role line's size (1em), on a 28px hit area. */

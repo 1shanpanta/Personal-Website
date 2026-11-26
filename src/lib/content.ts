@@ -17,9 +17,8 @@ export const PROJECTS: { name: string; href: string }[] = [
   { name: "youtube-clipper", href: "https://ytlooper.vercel.app" },
 ];
 
-export type SocialKey = "github" | "x";
+export type SocialKey = "github";
 
 export const SOCIALS: { key: SocialKey; label: string; href: string }[] = [
   { key: "github", label: "GitHub", href: "https://github.com/1shanpanta" },
-  { key: "x", label: "X", href: "https://x.com/1shanpanta" },
 ];
