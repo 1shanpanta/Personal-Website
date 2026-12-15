@@ -7,21 +7,20 @@
 @tailwind utilities;
 
 :root {
-  --night: #100c09;
-  --ivory: #fff3dd;
-  --gold: #f2c78a;
+  --night: #000;
+  --ink: #fff;
   --display: "Cormorant Garamond", Georgia, serif;
   --gutter: 5vw;
   color-scheme: dark;
   scroll-behavior: smooth;
   background: var(--night);
-  color: var(--ivory);
+  color: var(--ink);
   font-family: "Inter Variable", sans-serif;
   font-weight: 400;
 }
 
 ::selection {
-  background: var(--gold);
+  background: var(--ink);
   color: var(--night);
 }
 
@@ -35,7 +34,7 @@ a, button {
 }
 
 a:hover, button:hover {
-  color: var(--gold);
+  color: rgb(255 255 255 / 72%);
 }
 
 .story {
@@ -51,7 +50,7 @@ a:hover, button:hover {
   isolation: isolate;
 }
 
-.flight, .sky, .stage::after {
+.flight, .sky {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -65,20 +64,8 @@ a:hover, button:hover {
   transform: scale(var(--zoom, 1));
 }
 
-.stage::before {
-  content: "";
-  position: absolute;
-  z-index: 1;
-  inset: 0;
-  pointer-events: none;
-  background: linear-gradient(180deg, #0d0805bd, #0d080594 9%, transparent 22%, transparent 77%, #0d080578 100%);
-}
-
-.stage::after {
-  content: "";
-  z-index: 3;
-  background: linear-gradient(transparent 18%, var(--night) 66%);
-  opacity: var(--shade, 0);
+.flight {
+  opacity: calc(1 - var(--shade, 0));
 }
 
 .masthead, .controls {
@@ -89,7 +76,7 @@ a:hover, button:hover {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  text-shadow: 0 1px 7px #170d05;
+  text-shadow: 0 0 2px #000, 0 1px 5px #000, 0 0 12px #000;
 }
 
 .masthead {
@@ -98,7 +85,6 @@ a:hover, button:hover {
 
 .insignia {
   width: clamp(56px, 4.8vw, 86px);
-  color: var(--gold);
 }
 
 nav, nav a, .explore, .sound, footer a, .profile {
@@ -145,7 +131,6 @@ h1 {
 h1 em {
   display: block;
   margin-left: 0.19em;
-  color: var(--gold);
 }
 
 .intro p {
@@ -167,10 +152,6 @@ h1 em {
   gap: 15px;
 }
 
-.explore svg {
-  color: var(--gold);
-}
-
 .explore[data-playing="false"] svg {
   animation: point 2.8s ease-in-out infinite;
 }
@@ -189,7 +170,7 @@ h1 em {
 .waveform i {
   width: 1.5px;
   height: 5px;
-  background: var(--gold);
+  background: currentColor;
 }
 
 .waveform i:nth-child(even) {
@@ -238,20 +219,19 @@ h2 {
   font-size: clamp(72px, 8vw, 160px);
   font-style: italic;
   line-height: 0.78;
-  color: var(--gold);
 }
 
 .bio {
   font-size: clamp(16px, 1.2vw, 21px);
   line-height: 1.7;
-  color: #d7cbb9;
+  color: rgb(255 255 255 / 78%);
   max-width: 60ch;
   text-wrap: pretty;
 }
 
 .bio p:first-child {
   font-size: clamp(30px, 2.95vw, 52px);
-  color: var(--ivory);
+  color: var(--ink);
   line-height: 1.1;
   letter-spacing: -0.03em;
   text-wrap: pretty;
@@ -263,12 +243,12 @@ h2 {
 
 .profile {
   width: fit-content;
-  color: var(--gold);
+  color: var(--ink);
   font-size: 0.9em;
 }
 
 #work, footer, #work li + li {
-  border-top: 1px solid #eec48b38;
+  border-top: 1px solid rgb(255 255 255 / 22%);
 }
 
 #work a {
@@ -286,7 +266,6 @@ h2 {
 
 #work a svg {
   width: 0.47em;
-  color: var(--gold);
 }
 
 #work a:hover svg {
@@ -320,7 +299,6 @@ footer a:last-child svg {
   .sky {
     background-size: auto 75%;
     background-position: 79% 0;
-    mask-image: linear-gradient(black 43%, transparent 75%);
   }
 
   .masthead { top: 3svh; }
@@ -374,7 +352,6 @@ footer a:last-child svg {
   .intro p { font-size: 13px; }
   .intro { left: 6vw; }
   .masthead { top: 1.5svh; }
-  .masthead, .controls { text-shadow: 0 0 3px #160a01, 0 0 12px #160a01; }
 }
 
 @media (max-height: 365px) and (orientation: landscape) {
