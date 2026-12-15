@@ -23,7 +23,6 @@ export default function Sound() {
 
   function toggle() {
     const audio = score.current!;
-    audio.volume = 0.54;
     if (audio.paused) void audio.play().catch(() => setPlaying(false));
     else audio.pause();
   }

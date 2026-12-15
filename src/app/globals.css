@@ -46,7 +46,7 @@ a:hover, button:hover {
   position: sticky;
   top: 0;
   height: 100svh;
-  min-height: 360px;
+  min-height: 304px;
   overflow: hidden;
   isolation: isolate;
 }
@@ -133,7 +133,7 @@ nav a:hover svg, .profile:hover svg, footer a:first-child:hover svg {
 h1, h2, .bio p:first-child, #work a, footer a:first-child {
   font-family: var(--display);
   font-weight: 400;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.045em;
 }
 
 h1 {
@@ -169,6 +169,9 @@ h1 em {
 
 .explore svg {
   color: var(--gold);
+}
+
+.explore[data-playing="false"] svg {
   animation: point 2.8s ease-in-out infinite;
 }
 
@@ -243,13 +246,15 @@ h2 {
   line-height: 1.7;
   color: #d7cbb9;
   max-width: 60ch;
+  text-wrap: pretty;
 }
 
 .bio p:first-child {
-  font-size: clamp(32px, 2.95vw, 52px);
+  font-size: clamp(30px, 2.95vw, 52px);
   color: var(--ivory);
   line-height: 1.1;
   letter-spacing: -0.03em;
+  text-wrap: pretty;
 }
 
 .bio p + p, .profile {
@@ -362,6 +367,42 @@ footer a:last-child svg {
   .intro p { font-size: 14px; }
   .insignia { width: 44px; }
   .explore svg { height: 24px; }
+}
+
+@media (max-width: 760px) and (orientation: landscape) {
+  .portfolio section { grid-template-columns: 1fr; gap: 30px; }
+  .intro p { font-size: 13px; }
+  .intro { left: 6vw; }
+  .masthead { top: 1.5svh; }
+  .masthead, .controls { text-shadow: 0 0 3px #160a01, 0 0 12px #160a01; }
+}
+
+@media (max-height: 365px) and (orientation: landscape) {
+  .intro p { font-size: 12px; margin-top: 3svh; }
+  h1 { font-size: 19svh; }
+  .intro { left: var(--gutter); }
+  .controls { bottom: 1svh; }
+  .masthead { top: 1svh; }
+}
+
+@media (scripting: none) {
+  .story { height: auto; }
+  .stage { position: relative; }
+  .portfolio { margin-top: 0; }
+  .sky { background-image: url(/og.png?v=3); }
+  .sound { display: none; }
+}
+
+@media (scripting: none) and (min-aspect-ratio: 19/20) {
+  .sky { background-size: contain; }
+  .intro { opacity: 0; }
+}
+
+@media (scripting: none) and (max-aspect-ratio: 19/20) {
+  .sky {
+    background-position: 90% 25%;
+    background-size: auto min(64svh, 86vw);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

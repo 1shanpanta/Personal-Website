@@ -1,3 +1,4 @@
+import Explore from "@/components/Explore";
 import Flight from "@/components/Flight";
 import Sound from "@/components/Sound";
 import { getContributionTotal } from "@/lib/contributions";
@@ -48,19 +49,14 @@ export default async function Home() {
               <p>{HERO.role}<br />based in {HERO.place}, Nepal.</p>
             </div>
             <div className="controls">
-              <a className="explore" href="#about">
-                <svg aria-hidden="true" viewBox="0 0 16 38" width="16" height="38" fill="none">
-                  <path d="M8 0v36m-7-8 7 8 7-8" stroke="currentColor" />
-                </svg>
-                Scroll to explore
-              </a>
+              <Explore />
               <Sound />
             </div>
           </div>
         </section>
 
         <div className="portfolio">
-          <section id="about">
+          <section id="about" tabIndex={-1}>
             <h2>About</h2>
             <div className="bio">
               <p>{HERO.bio}</p>
@@ -69,10 +65,13 @@ export default async function Home() {
                 alternatives to software you should not have to subscribe to.
               </p>
               <p>
-                I’m interested in blockchain, AI and web development. Lately I’ve
-                been exploring multi-tenant systems, point of sale architecture,
-                subscription dashboards and distributed systems. I’m also
-                learning French and Japanese. I’ve passed the JLPT N5.
+                I’m into blockchain, AI and web development. Lately I’ve been
+                exploring multi-tenant systems, point-of-sale architecture and
+                subscription dashboards, with a growing interest in cloud-native
+                and distributed systems.
+              </p>
+              <p>
+                I’m learning French and Japanese. I’ve passed the JLPT N5.
               </p>
               {SOCIALS.map(({ key, label, href }) => (
                 <a key={key} className="profile" href={href} target="_blank" rel="noreferrer">

@@ -20,7 +20,7 @@ function makeDust() {
     c.globalCompositeOperation = "lighter";
     for (const { x, y, depth, phase } of particles) {
       const drift = time * (0.002 + depth * 0.02) - p * 0.7 + ease(0.51, 1, p) * 1.7;
-      const offset = (y - drift + 100) % 1;
+      const offset = y - drift - Math.floor(y - drift);
       const px = x * width + Math.sin(time * 0.34 + phase) * (3 + depth * 13);
       const py = height * offset;
       const s = 0.54 + depth * 1.47;
@@ -70,8 +70,7 @@ export function makeScene() {
   const fire = makeFire();
   const { wing, feather } = makeWings();
 
-  function draw(c: Ink, w: number, h: number, p: number, time: number) {
-    const portrait = w / h <= 0.95;
+  function draw(c: Ink, w: number, h: number, p: number, time: number, portrait: boolean) {
     const climb = ease(0, 0.43, p);
     const fallTime = clamp((p - 0.52) / 0.48);
     const retreat = ease(0.53, 1, p);
@@ -99,8 +98,10 @@ export function makeScene() {
     c.save();
     c.translate(x, y);
     c.scale(scale, scale);
-    if (p < 0.91) wing(c, 1, p, time);
-    if (p < 0.91) wing(c, -1, p, time);
+    if (p < 0.91) {
+      wing(c, 1, p, time);
+      wing(c, -1, p, time);
+    }
     const change = ease(0.518, 0.54, p);
     c.save();
     if (change < 1 && ascent.naturalWidth) {

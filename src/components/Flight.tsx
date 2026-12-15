@@ -10,6 +10,9 @@ export default function Flight() {
   useEffect(() => {
     const surface = canvas.current!;
     const stage = surface.parentElement!;
+    const controls = stage.querySelector<HTMLElement>(".controls")!;
+    const audio = controls.querySelector("audio")!;
+    const portrait = matchMedia("(max-aspect-ratio: 19/20)");
     const track = stage.parentElement!;
     const context = surface.getContext("2d");
     if (!context) return;
@@ -19,6 +22,7 @@ export default function Flight() {
     let height = 0;
     let range = 0;
     let progress = 0;
+    let lastProgress = -1;
     let clock = 0;
     let frame = 0;
     let previous = 0;
@@ -28,24 +32,36 @@ export default function Flight() {
     function render(now: number) {
       frame = 0;
       const still = motion.matches;
-      const dt = Math.min(0.05, (now - previous) / 1000);
+      const dt = (now - previous) / 1000;
       previous = now;
       const target = still ? 0 : clamp(window.scrollY / range);
       progress += (target - progress) * (1 - Math.exp(-dt * 15));
-      if (Math.abs(target - progress) < 0.0002) progress = target;
-      clock = still ? 0 : clock + dt;
-      const title = 1 - ease(0.005, 0.176, progress);
-      stage.style.setProperty("--intro", String(title));
-      stage.style.setProperty("--drift", `${(title - 1) * 9}vh`);
-      stage.style.setProperty("--shade", String(ease(0.74, 0.928, progress)));
-      stage.style.setProperty("--cue", String(1 - ease(0.725, 0.82, progress)));
-      stage.style.setProperty("--zoom", String(1 + 0.32 * ease(0, 0.48, progress)));
-      scene.draw(context!, width, height, progress, clock);
+      // Keep the overlap with the next section in sync on fast scrolls.
+      if (target >= 0.89 || target === 0 || Math.abs(target - progress) < 0.0002) progress = target;
+      clock = still ? 0 : clock + Math.min(0.05, dt);
+      if (lastProgress !== progress) {
+        const title = 1 - ease(0.005, 0.176, progress);
+        const cue = 1 - ease(0.73, 0.84, progress);
+        stage.style.setProperty("--intro", String(title));
+        stage.style.setProperty("--drift", `${(title - 1) * 9}vh`);
+        stage.style.setProperty("--shade", String(ease(0.74, 0.928, progress)));
+        stage.style.setProperty("--cue", String(cue));
+        stage.style.setProperty("--zoom", String(1 + 0.32 * ease(0, 0.48, progress)));
+        controls.inert = cue === 0;
+        audio.volume = 0.54 * cue;
+        if (!cue) audio.pause();
+        lastProgress = progress;
+      }
+      scene.draw(context!, width, height, progress, clock, portrait.matches);
       if (!still && progress < 1) request();
     }
 
     function request() {
       if (alive && !frame && inView && !document.hidden) frame = requestAnimationFrame(render);
+    }
+
+    function scroll() {
+      if (!motion.matches) request();
     }
 
     function resize() {
@@ -62,6 +78,7 @@ export default function Flight() {
 
     const visibility = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
+      if (!inView) audio.pause();
       request();
     });
     const size = new ResizeObserver(resize);
@@ -69,7 +86,7 @@ export default function Flight() {
     size.observe(stage);
     motion.addEventListener("change", resize);
     document.addEventListener("visibilitychange", request);
-    window.addEventListener("scroll", request, { passive: true });
+    window.addEventListener("scroll", scroll, { passive: true });
     resize();
     scene.ready.then(request);
     return () => {
@@ -79,7 +96,7 @@ export default function Flight() {
       size.disconnect();
       motion.removeEventListener("change", resize);
       document.removeEventListener("visibilitychange", request);
-      window.removeEventListener("scroll", request);
+      window.removeEventListener("scroll", scroll);
     };
   }, []);
 
