@@ -1,130 +1,382 @@
+@import "@fontsource/cormorant-garamond/latin-400.css";
+@import "@fontsource/cormorant-garamond/latin-400-italic.css";
+@import "@fontsource-variable/inter/wght.css";
+
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
-/* No surfaces exist on this page: type sits on the photograph. Black and white only. */
 :root {
-  --night: 20 20 20;
-  --bone: 242 242 242;
-}
-
-/* One viewport, no page scroll: the backdrop changes in place. */
-html,
-body {
-  height: 100%;
-  overflow: hidden;
-  overscroll-behavior: none;
-}
-
-html {
-  background: rgb(var(--night));
+  --night: #000;
+  --ink: #fff;
+  --display: "Cormorant Garamond", Georgia, serif;
+  --gutter: 5vw;
   color-scheme: dark;
-}
-
-body {
-  background: rgb(var(--night));
-  color: rgb(var(--bone));
-  -webkit-font-smoothing: antialiased;
+  scroll-behavior: smooth;
+  background: var(--night);
+  color: var(--ink);
+  font-family: "Inter Variable", sans-serif;
+  font-weight: 400;
 }
 
 ::selection {
-  background: rgb(var(--bone));
-  color: rgb(var(--night));
+  background: var(--ink);
+  color: var(--night);
 }
 
 :focus-visible {
   outline: 1px solid currentColor;
-  outline-offset: 4px;
+  outline-offset: 5px;
 }
 
-@layer components {
-  /* Type on the photograph. A difference blend dies on mid grey, so content
-     carries its own soft dark halo instead; only the code and HUD invert. */
-  .overlay {
-    color: #fff;
-    text-shadow:
-      0 0 2px rgb(0 0 0 / 0.45),
-      0 0 18px rgb(0 0 0 / 0.5);
-  }
-  /* A small square, the only mark the page uses. */
-  .tick::before {
-    content: "";
-    display: inline-block;
-    width: 6px;
-    height: 6px;
-    margin-right: 0.6em;
-    vertical-align: 0.12em;
-    background: currentColor;
-  }
+a, button {
+  transition: color 250ms;
 }
 
-/* The mirrored script. A sans, not mono: the reel sets its code in a sans. */
-.codex {
-  font-size: 10px;
-  line-height: 1.42;
-  color: rgb(255 255 255 / 0.82);
+a:hover, button:hover {
+  color: rgb(255 255 255 / 72%);
 }
-.codex-col {
-  position: absolute;
+
+.story {
+  height: 620svh;
+}
+
+.stage {
+  position: sticky;
   top: 0;
-  bottom: 0;
-  left: 15%;
-  width: 27%;
-  /* clip, not hidden: rules may run sideways past the column, rows may not. */
-  overflow-x: visible;
-  overflow-y: clip;
-}
-.codex-right {
-  left: auto;
-  right: 15%;
-  width: 22%;
-}
-/* Rules run from each column's outer edge to the centre line. */
-.codex-rule {
-  height: 1px;
-  margin: 6px 0;
-  width: 130%;
-  background: currentColor;
-  opacity: 0.6;
-}
-.codex-right .codex-rule {
-  width: 159%;
-  margin-left: -59%;
+  height: 100svh;
+  min-height: 304px;
+  overflow: hidden;
+  isolation: isolate;
 }
 
-@keyframes boot-line {
-  from {
-    opacity: 0;
-    transform: translateX(-6px);
+.flight, .sky {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.sky {
+  background: url(/flight/sky.webp) center / 100% 100% no-repeat;
+}
+
+.flight {
+  opacity: calc(1 - var(--shade, 0));
+}
+
+.masthead, .controls {
+  position: absolute;
+  z-index: 2;
+  left: var(--gutter);
+  right: var(--gutter);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  text-shadow: 0 0 2px #000, 0 1px 5px #000, 0 0 12px #000;
+}
+
+.masthead {
+  top: 5.3svh;
+  text-shadow: none;
+  mix-blend-mode: difference; /* white on the night, black on the sun */
+}
+
+.insignia {
+  width: clamp(40px, 3.1vw, 56px);
+}
+
+nav, nav a, .explore, .profile {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  gap: 0.6em;
+}
+
+nav {
+  gap: clamp(30px, 3.4vw, 68px);
+  font-size: clamp(14px, 1.04vw, 18px);
+  letter-spacing: 0.01em;
+}
+
+a svg {
+  transition: transform 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+nav a:hover svg, .profile:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.intro {
+  position: absolute;
+  top: 50%;
+  right: 9.2vw;
+  text-align: right;
+  transform: translateY(calc(-47% + var(--drift, 0px)));
+  opacity: var(--intro, 1);
+}
+
+h1, h2, .bio p:first-child, #work a {
+  font-family: var(--display);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+}
+
+h1 {
+  margin-left: -0.038em;
+  font-size: min(12vw, 21.6svh);
+  line-height: 0.79;
+}
+
+h1 em {
+  display: block;
+  margin-right: 0.19em;
+}
+
+.intro p {
+  margin-top: 4.6svh;
+  font-size: clamp(16px, 1.35vw, 23px);
+  line-height: 1.5;
+  font-weight: 350;
+  letter-spacing: -0.012em;
+}
+
+.controls {
+  opacity: var(--cue, 1);
+  bottom: 5svh;
+  font-size: clamp(13px, 0.99vw, 16px);
+  letter-spacing: 0.02em;
+}
+
+.explore {
+  gap: 15px;
+}
+
+.explore[data-playing="false"] svg {
+  animation: point 2.8s ease-in-out infinite;
+}
+
+@keyframes point {
+  50% { transform: translateY(5px); }
+}
+
+.portfolio {
+  position: relative;
+  margin-top: -41svh;
+  width: min(81.6%, 1440px);
+  margin-inline: auto;
+}
+
+.portfolio section {
+  display: grid;
+  grid-template-columns: 41% 59%;
+  padding: clamp(60px, 8vw, 130px) 0;
+}
+
+h2 {
+  font-size: clamp(72px, 8vw, 160px);
+  font-style: italic;
+  line-height: 0.78;
+}
+
+.bio {
+  font-size: clamp(16px, 1.2vw, 21px);
+  line-height: 1.7;
+  color: rgb(255 255 255 / 78%);
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+
+.bio p:first-child {
+  font-size: clamp(30px, 2.95vw, 52px);
+  color: var(--ink);
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+.profile {
+  margin-top: 1.4em;
+  width: fit-content;
+  color: var(--ink);
+  font-size: 0.9em;
+}
+
+.contributions {
+  margin-top: 1em;
+  color: var(--ink);
+}
+
+.feather {
+  position: relative;
+}
+
+.feather svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  stroke-width: 0.75;
+  cursor: crosshair;
+  touch-action: pan-y;
+}
+
+.feather g {
+  transition: opacity 0.2s;
+}
+
+.feather .shaft {
+  stroke-width: 1.7;
+}
+
+.feather .mark {
+  stroke-width: 2;
+}
+
+.tooltip {
+  position: absolute;
+  padding: 0.5em 0.8em;
+  border-radius: 3px;
+  background: var(--ink);
+  color: #000;
+  font-size: 13px;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+}
+
+.tooltip b {
+  margin-right: 0.35em;
+  font-weight: 600;
+}
+
+.months {
+  position: relative;
+  height: 2.2em;
+  margin-top: 0.7em;
+  font-size: clamp(10px, 0.8vw, 13px);
+  color: rgb(255 255 255 / 62%);
+}
+
+.months span {
+  position: absolute;
+}
+
+#work, #work li + li {
+  border-top: 1px solid rgb(255 255 255 / 22%);
+}
+
+#work a {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: clamp(38px, 4.3vw, 82px);
+  line-height: 1.2;
+  padding: 0.38em 0;
+}
+
+#work li:first-child a {
+  padding-top: 0;
+}
+
+#work a svg {
+  width: 0.47em;
+}
+
+#work a:hover svg {
+  transform: rotate(45deg);
+}
+
+@media (max-aspect-ratio: 19/20) {
+  :root { --gutter: 6.5vw; }
+
+  .masthead { top: 3svh; }
+  .insignia { width: clamp(34px, 8.6vw, 48px); }
+  nav { font-size: 14px; gap: 5.2vw; }
+  .intro {
+    top: 74%;
+    left: 0;
+    right: auto;
+    width: 100%;
+    text-align: center;
+    transform: translateY(calc(-50% + var(--drift, 0px)));
   }
-  to {
-    opacity: 1;
-    transform: none;
+
+  h1 {
+    font-size: min(20vw, 12.5svh);
+    white-space: nowrap;
+  }
+
+  h1 em {
+    display: inline;
+    margin-right: 0;
+  }
+
+  .intro p {
+    margin-top: 2.8svh;
+    font-size: clamp(15px, 3.5vw, 21px);
+  }
+
+  .controls { bottom: 3svh; }
+  .explore { gap: 10px; }
+  .explore svg { height: 29px; }
+
+  .portfolio { width: 87%; }
+  .portfolio section {
+    grid-template-columns: 1fr;
+    gap: 36px;
   }
 }
 
-@keyframes boot-out {
-  0% {
-    clip-path: inset(0 0 0 0);
-  }
-  100% {
-    clip-path: inset(50% 0 50% 0);
-  }
+@media (max-height: 530px) and (orientation: landscape) {
+  .masthead { top: 3svh; }
+  .controls { bottom: 3svh; }
+  .intro p { font-size: 14px; }
+  .insignia { width: 30px; }
+  .explore svg { height: 24px; }
 }
 
-html[data-booted] .boot {
-  display: none;
+@media (max-width: 760px) and (orientation: landscape) {
+  .portfolio section { grid-template-columns: 1fr; gap: 30px; }
+  .intro p { font-size: 13px; }
+  .intro { right: 6vw; }
+  .masthead { top: 1.5svh; }
+}
+
+@media (max-height: 365px) and (orientation: landscape) {
+  .intro p { font-size: 12px; margin-top: 3svh; }
+  h1 { font-size: 19svh; }
+  .intro { right: var(--gutter); }
+  .controls { bottom: 1svh; }
+  .masthead { top: 1svh; }
+}
+
+@media (scripting: none) {
+  .story { height: auto; }
+  .stage { position: relative; }
+  .portfolio { margin-top: 0; }
+  .sky { background-image: url(/og.png?v=4); }
+}
+
+@media (scripting: none) and (min-aspect-ratio: 19/20) {
+  .sky { background-size: contain; }
+  .intro { opacity: 0; }
+}
+
+@media (scripting: none) and (max-aspect-ratio: 19/20) {
+  .sky {
+    background-position: 90% 25%;
+    background-size: auto min(64svh, 86vw);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .boot {
-    display: none;
-  }
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-delay: 0ms !important;
-    transition-duration: 0.01ms !important;
+  :root { scroll-behavior: auto; }
+  .story { height: auto; }
+  .stage { position: relative; }
+  .portfolio { margin-top: 0; }
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
   }
 }
