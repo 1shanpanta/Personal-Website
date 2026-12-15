@@ -4,17 +4,15 @@ export const HERO = {
   first: "Ishan",
   last: "Panta",
   role: "Full-stack developer",
-  company: "D&S Inc",
   place: "Kathmandu",
   email: "ispanta03@gmail.com",
-  bio: "A nerd learning to build real systems, with AI in the loop on almost every commit. Enterprise work by day, and tinkering the rest of the time because I love to.",
+  bio: "I just like building things, man. Creating is what inspires me.",
 };
 
 export const PROJECTS: { name: string; href: string }[] = [
-  { name: "pawfit", href: "https://pawfit-web.vercel.app" },
-  { name: "wono.fi", href: "https://wono.fi" },
-  { name: "kesshin", href: "https://kesshin.vercel.app" },
-  { name: "youtube-clipper", href: "https://ytlooper.vercel.app" },
+  { name: "ghumify", href: "https://ghumify.com" },
+  { name: "kibbits", href: "https://kibbits.app" },
+  { name: "yt-looper", href: "https://ytlooper.vercel.app" },
 ];
 
 export type SocialKey = "github";

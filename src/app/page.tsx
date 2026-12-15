@@ -52,19 +52,6 @@ export default async function Home() {
             <h2>About</h2>
             <div className="bio">
               <p>{HERO.bio}</p>
-              <p>
-                I work at {HERO.company}. On my own time, I build free, local
-                alternatives to software you should not have to subscribe to.
-              </p>
-              <p>
-                I’m into blockchain, AI and web development. Lately I’ve been
-                exploring multi-tenant systems, point-of-sale architecture and
-                subscription dashboards, with a growing interest in cloud-native
-                and distributed systems.
-              </p>
-              <p>
-                I’m learning French and Japanese. I’ve passed the JLPT N5.
-              </p>
               {SOCIALS.map(({ key, label, href }) => (
                 <a key={key} className="profile" href={href} target="_blank" rel="noreferrer">
                   {label}{contributions.total && ` · ${contributions.total} contributions`} <Arrow />

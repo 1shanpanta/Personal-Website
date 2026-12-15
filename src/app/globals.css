@@ -193,11 +193,7 @@ h2 {
   color: var(--ink);
   line-height: 1.1;
   letter-spacing: -0.03em;
-  text-wrap: pretty;
-}
-
-.bio p + p, .profile {
-  margin-top: 1.4em;
+  text-wrap: balance;
 }
 
 .profile {
