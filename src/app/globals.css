@@ -38,7 +38,7 @@ a:hover, button:hover {
 }
 
 .story {
-  height: 340svh;
+  height: 620svh;
 }
 
 .stage {
@@ -79,6 +79,8 @@ a:hover, button:hover {
 
 .masthead {
   top: 5.3svh;
+  text-shadow: none;
+  mix-blend-mode: difference; /* white on the night, black on the sun */
 }
 
 .insignia {
@@ -109,7 +111,8 @@ nav a:hover svg, .profile:hover svg {
 .intro {
   position: absolute;
   top: 50%;
-  left: 9.2vw;
+  right: 9.2vw;
+  text-align: right;
   transform: translateY(calc(-47% + var(--drift, 0px)));
   opacity: var(--intro, 1);
 }
@@ -128,7 +131,7 @@ h1 {
 
 h1 em {
   display: block;
-  margin-left: 0.19em;
+  margin-right: 0.19em;
 }
 
 .intro p {
@@ -237,6 +240,7 @@ h2 {
   .intro {
     top: 74%;
     left: 0;
+    right: auto;
     width: 100%;
     text-align: center;
     transform: translateY(calc(-50% + var(--drift, 0px)));
@@ -249,7 +253,7 @@ h2 {
 
   h1 em {
     display: inline;
-    margin-left: 0;
+    margin-right: 0;
   }
 
   .intro p {
@@ -279,14 +283,14 @@ h2 {
 @media (max-width: 760px) and (orientation: landscape) {
   .portfolio section { grid-template-columns: 1fr; gap: 30px; }
   .intro p { font-size: 13px; }
-  .intro { left: 6vw; }
+  .intro { right: 6vw; }
   .masthead { top: 1.5svh; }
 }
 
 @media (max-height: 365px) and (orientation: landscape) {
   .intro p { font-size: 12px; margin-top: 3svh; }
   h1 { font-size: 19svh; }
-  .intro { left: var(--gutter); }
+  .intro { right: var(--gutter); }
   .controls { bottom: 1svh; }
   .masthead { top: 1svh; }
 }

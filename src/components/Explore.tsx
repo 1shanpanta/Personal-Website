@@ -12,7 +12,7 @@ export default function Explore() {
     let elapsed = 0;
     const from = window.scrollY;
     const distance = about.getBoundingClientRect().top;
-    const duration = 9400 * distance / (from + distance);
+    const duration = 13000 * distance / (from + distance);
     let frame: number;
 
     const stop = () => {
