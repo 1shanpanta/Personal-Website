@@ -11,7 +11,6 @@ export default function Flight() {
     const surface = canvas.current!;
     const stage = surface.parentElement!;
     const controls = stage.querySelector<HTMLElement>(".controls")!;
-    const audio = controls.querySelector("audio")!;
     const portrait = matchMedia("(max-aspect-ratio: 19/20)");
     const track = stage.parentElement!;
     const context = surface.getContext("2d");
@@ -47,8 +46,6 @@ export default function Flight() {
         stage.style.setProperty("--shade", String(ease(0.74, 0.928, progress)));
         stage.style.setProperty("--cue", String(cue));
         controls.inert = cue === 0;
-        audio.volume = 0.54 * cue;
-        if (!cue) audio.pause();
         lastProgress = progress;
       }
       scene.draw(context!, width, height, progress, clock, portrait.matches);
@@ -77,7 +74,6 @@ export default function Flight() {
 
     const visibility = new IntersectionObserver(([entry]) => {
       inView = entry.isIntersecting;
-      if (!inView) audio.pause();
       request();
     });
     const size = new ResizeObserver(resize);

@@ -1,6 +1,5 @@
 import Explore from "@/components/Explore";
 import Flight from "@/components/Flight";
-import Sound from "@/components/Sound";
 import { getContributionTotal } from "@/lib/contributions";
 import { GITHUB_USER, HERO, PROJECTS, SOCIALS } from "@/lib/content";
 
@@ -50,7 +49,6 @@ export default async function Home() {
             </div>
             <div className="controls">
               <Explore />
-              <Sound />
             </div>
           </div>
         </section>
@@ -92,11 +90,6 @@ export default async function Home() {
           </section>
         </div>
       </main>
-
-      <footer>
-        <a href={`mailto:${HERO.email}`}>{HERO.email} <Arrow /></a>
-        <a href="#top">Back to top <Arrow /></a>
-      </footer>
     </>
   );
 }
