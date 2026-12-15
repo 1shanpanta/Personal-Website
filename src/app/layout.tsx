@@ -1,11 +1,10 @@
 import type { Metadata, Viewport } from "next";
 import "./globals.css";
 
-
 const DESCRIPTION =
   "Full-stack developer in Kathmandu. I build free, local alternatives to software you should not have to subscribe to.";
 
-const IMAGE = { url: "/og.png?v=2", width: 1200, height: 630, alt: "Ishan Panta, full-stack developer" };
+const IMAGE = { url: "/og.png?v=3", width: 1200, height: 630, alt: "Ishan Panta, full-stack developer" };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ishanpanta.com.np"),
