@@ -99,20 +99,19 @@ export function makeScene() {
       wing(c, 1, p, time);
       wing(c, -1, p, time);
     }
-    const change = ease(0.518, 0.54, p);
+    const change = ease(0.519, 0.534, p);
     c.save();
     if (change < 1 && ascent.naturalWidth) {
       c.globalAlpha = 1 - change;
-      c.rotate(-climb * 0.23 - ease(0.442, 0.576, p) * 2.16 + 0.014 * Math.sin(time));
-      c.drawImage(ascent, -0.372, -0.314, 2 / 3, 1);
+      c.rotate(-climb * 0.24 + ease(0.43, 0.56, p) * 1.78 + 0.014 * Math.sin(time));
+      c.drawImage(ascent, -0.38, -0.32, 2 / 3, 1);
     }
     c.restore();
     if (change > 0 && fall.naturalWidth) {
       c.save();
       c.globalAlpha = change;
-      c.translate(0, 0.055);
-      c.rotate(0.61 - 2.21 * fallTime ** 0.82 + 0.035 * Math.sin(time));
-      c.drawImage(fall, -0.388, -0.305, 1.134, 0.756);
+      c.rotate(-0.72 + 1.9 * fallTime ** 0.74 + 0.035 * Math.sin(time));
+      c.drawImage(fall, -0.545, -0.414, 0.88, 0.88);
       c.restore();
     }
     if (p > 0.3 && p < 0.97) fire(c, p, time);
