@@ -54,8 +54,8 @@ function makeFire() {
       const flicker = Math.sin(time * 5 + spark.phase);
       const x = spark.x * (1 + t * 0.78) + spark.tilt * t + flicker * 0.018;
       const y = spark.y - spark.speed * t * 1.56 - flicker * 0.035 + t * t * 0.71;
-      const radius = (0.01 + spark.size * 0.095) * (1 - t) ** 2 + 0.003;
-      c.globalAlpha = Math.sin(Math.pow(t, 0.55) * Math.PI) * (0.8 + 0.19 * flicker);
+      const radius = (0.007 + spark.size * 0.059) * (1 - t) ** 2 + 0.003;
+      c.globalAlpha = Math.sin(Math.pow(t, 0.55) * Math.PI) * (0.7 + 0.22 * flicker);
       c.drawImage(fire.canvas, x - radius, y - radius, 2 * radius, 2 * radius);
     }
     c.restore();
@@ -77,15 +77,15 @@ export function makeScene() {
     const retreat = ease(0.53, 1, p);
     const firelight = ease(0.29, 0.49, p) * (1 - ease(0.5, 0.71, p));
     const sunX = w * mix(portrait ? 0.56 : 0.725, 0.5, climb);
-    const sunY = h * (mix(portrait ? 0.31 : 0.354, 0.41, climb) - retreat * 0.97);
+    const sunY = h * (mix(portrait ? 0.298 : 0.341, portrait ? 0.37 : 0.394, climb) - retreat * 0.97);
     const radius = mix(Math.min(h * 0.19, w * (portrait ? 0.23 : 0.127)),
       Math.min(h * 0.37, w * 0.43), climb) * (1 - retreat * 0.54);
     const s = radius * (1 + Math.sin(time * 1.3) * 0.004);
     const unit = Math.min(w, h);
-    const scale = mix(Math.min(h * 0.388, w * (portrait ? 0.404 : 0.25)),
-      Math.min(h * 0.54, w * 0.44), climb) * (1 - retreat * 0.43);
-    const x = mix(w * (portrait ? 0.5 : 0.676), w * 0.488, climb);
-    const y = h * (mix(portrait ? 0.421 : 0.573, 0.415, climb) + 0.75 * fallTime ** 2)
+    const scale = mix(Math.min(h * (portrait ? 0.25 : 0.39), w * (portrait ? 0.387 : 0.242)),
+      Math.min(h * 0.53, w * 0.405), climb) * (1 - retreat * 0.43);
+    const x = mix(w * (portrait ? 0.515 : 0.686), w * 0.488, climb);
+    const y = h * (mix(portrait ? 0.447 : 0.602, portrait ? 0.374 : 0.394, climb) + 0.793 * fallTime ** 2)
       + Math.sin(time * 1.64 - 0.3) * 0.018 * scale;
 
     c.clearRect(0, 0, w, h);
@@ -100,11 +100,12 @@ export function makeScene() {
     c.translate(x, y);
     c.scale(scale, scale);
     if (p < 0.91) wing(c, 1, p, time);
-    const change = ease(0.505, 0.555, p);
+    if (p < 0.91) wing(c, -1, p, time);
+    const change = ease(0.518, 0.54, p);
     c.save();
     if (change < 1 && ascent.naturalWidth) {
       c.globalAlpha = 1 - change;
-      c.rotate(-climb * 0.23 - ease(0.43, 0.57, p) * 1.83 + 0.014 * Math.sin(time));
+      c.rotate(-climb * 0.23 - ease(0.442, 0.576, p) * 2.16 + 0.014 * Math.sin(time));
       c.drawImage(ascent, -0.372, -0.314, 2 / 3, 1);
     }
     c.restore();
@@ -112,11 +113,10 @@ export function makeScene() {
       c.save();
       c.globalAlpha = change;
       c.translate(0, 0.055);
-      c.rotate(0.73 - 2.07 * Math.sqrt(fallTime) + 0.035 * Math.sin(time));
+      c.rotate(0.61 - 2.21 * fallTime ** 0.82 + 0.035 * Math.sin(time));
       c.drawImage(fall, -0.388, -0.305, 1.134, 0.756);
       c.restore();
     }
-    if (p < 0.91) wing(c, -1, p, time);
     if (p > 0.3 && p < 0.97) fire(c, p, time);
     c.restore();
 
@@ -125,17 +125,17 @@ export function makeScene() {
       c.globalCompositeOperation = "lighter";
       c.globalAlpha = firelight;
       glow(c, x, y, scale * 1.9, ["#ff863230", "#ff5d004d", "#ec410000"]);
-      c.globalAlpha = ease(0.462, 0.529, p) * (1 - ease(0.529, 0.599, p));
-      glow(c, x, y, scale * 0.97, ["#fffddd", "#ffe8ab", "#ffbd5655", "#ff914b00"]);
+      c.globalAlpha = ease(0.487, 0.529, p) * (1 - ease(0.529, 0.568, p));
+      glow(c, x, y, scale * 0.92, ["#fffddd", "#ffe8ab", "#ffbd5655", "#ff914b00"]);
       c.restore();
     }
 
     dust(c, w, h, p, time);
     // A few loose feathers drift through the near field.
-    for (let i = 0; i < 14; i++) {
+    for (let i = 0; i < 10; i++) {
       const phase = 9.7 * i;
-      const t = (time * (0.023 + i * 0.001) + 3.39 * i + 1 - p * 0.89) % 1;
-      const size = (0.016 + 0.045 * ((i * 0.28) % 1)) * unit;
+      const t = (time * (0.023 + i * 0.0013) + 3.39 * i + 1 - p * 0.89) % 1;
+      const size = (0.019 + 0.046 * ((i * 0.28) % 1)) * unit;
       c.save();
       c.translate(x + Math.sin(phase) * scale * 1.05 + 0.036 * unit * Math.sin(time * 0.61 + phase),
         y + scale * (t * 1.44 - 0.47));

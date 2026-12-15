@@ -34,10 +34,11 @@ export default function Flight() {
       progress += (target - progress) * (1 - Math.exp(-dt * 15));
       if (Math.abs(target - progress) < 0.0002) progress = target;
       clock = still ? 0 : clock + dt;
-      const title = 1 - ease(0.015, 0.235, progress);
+      const title = 1 - ease(0.005, 0.176, progress);
       stage.style.setProperty("--intro", String(title));
       stage.style.setProperty("--drift", `${(title - 1) * 9}vh`);
-      stage.style.setProperty("--shade", String(ease(0.7, 1, progress)));
+      stage.style.setProperty("--shade", String(ease(0.74, 0.928, progress)));
+      stage.style.setProperty("--cue", String(1 - ease(0.725, 0.82, progress)));
       stage.style.setProperty("--zoom", String(1 + 0.32 * ease(0, 0.48, progress)));
       scene.draw(context!, width, height, progress, clock);
       if (!still && progress < 1) request();

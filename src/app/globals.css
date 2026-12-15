@@ -65,20 +65,31 @@ a:hover, button:hover {
   transform: scale(var(--zoom, 1));
 }
 
+.stage::before {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, #0d0805aa, #0d080555 10%, transparent 21%, transparent 77%, #0d080578 100%);
+}
+
 .stage::after {
   content: "";
-  background: var(--night);
+  z-index: 3;
+  background: linear-gradient(transparent 18%, var(--night) 66%);
   opacity: var(--shade, 0);
 }
 
 .masthead, .controls {
   position: absolute;
+  z-index: 2;
   left: var(--gutter);
   right: var(--gutter);
   display: flex;
   justify-content: space-between;
   align-items: center;
-  text-shadow: 0 1px 5px #170d05b3;
+  text-shadow: 0 1px 7px #170d05;
 }
 
 .masthead {
@@ -146,6 +157,7 @@ h1 em {
 }
 
 .controls {
+  opacity: var(--cue, 1);
   bottom: 5svh;
   font-size: clamp(13px, 0.99vw, 16px);
   letter-spacing: 0.02em;
@@ -201,6 +213,11 @@ h1 em {
 @keyframes play {
   from { transform: scaleY(0.35); }
   to { transform: scaleY(1.2); }
+}
+
+.portfolio {
+  position: relative;
+  margin-top: -41svh;
 }
 
 .portfolio, footer {
@@ -305,7 +322,7 @@ footer a:last-child svg {
   .insignia { width: clamp(46px, 11.5vw, 68px); }
   nav { font-size: 14px; gap: 5.2vw; }
   .intro {
-    top: 73%;
+    top: 74%;
     left: 0;
     width: 100%;
     text-align: center;
@@ -313,7 +330,7 @@ footer a:last-child svg {
   }
 
   h1 {
-    font-size: 17.5vw;
+    font-size: min(20vw, 12.5svh);
     white-space: nowrap;
   }
 
@@ -351,6 +368,7 @@ footer a:last-child svg {
   :root { scroll-behavior: auto; }
   .story { height: auto; }
   .stage { position: relative; }
+  .portfolio { margin-top: 0; }
   *, *::before, *::after {
     animation: none !important;
     transition: none !important;
