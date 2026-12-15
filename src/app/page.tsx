@@ -1,6 +1,7 @@
+import Contributions from "@/components/Contributions";
 import Explore from "@/components/Explore";
 import Flight from "@/components/Flight";
-import { getContributionTotal } from "@/lib/contributions";
+import { getContributions } from "@/lib/contributions";
 import { GITHUB_USER, HERO, PROJECTS, SOCIALS } from "@/lib/content";
 
 function Insignia() {
@@ -20,7 +21,7 @@ function Arrow() {
 }
 
 export default async function Home() {
-  const total = await getContributionTotal(GITHUB_USER);
+  const contributions = await getContributions(GITHUB_USER);
   return (
     <>
       <main>
@@ -66,9 +67,10 @@ export default async function Home() {
               </p>
               {SOCIALS.map(({ key, label, href }) => (
                 <a key={key} className="profile" href={href} target="_blank" rel="noreferrer">
-                  {label}{total && ` · ${total} contributions`} <Arrow />
+                  {label}{contributions.total && ` · ${contributions.total} contributions`} <Arrow />
                 </a>
               ))}
+              {contributions.days.length > 0 && <Contributions {...contributions} />}
             </div>
           </section>
           <section id="work">
