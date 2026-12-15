@@ -3,7 +3,7 @@
   "configVersion": 0,
   "workspaces": {
     "": {
-      "name": "my-portfolio",
+      "name": "personal-website",
       "dependencies": {
         "@fontsource-variable/inter": "^5.3.2",
         "@fontsource/cormorant-garamond": "^5.3.1",
