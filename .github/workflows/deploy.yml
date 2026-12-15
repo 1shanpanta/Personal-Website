@@ -1,9 +1,12 @@
-# Builds the static export and deploys it to the ishanpanta Worker on every push to main.
+# Builds the static export and deploys it to the ishanpanta Worker on every push to main,
+# and once a day so the GitHub contributions stay current.
 name: deploy
 
 on:
   push:
     branches: [main]
+  schedule:
+    - cron: "20 18 * * *" # Just after midnight in Kathmandu.
   workflow_dispatch:
 
 concurrency:
