@@ -23,59 +23,60 @@ export function random(seed: number) {
   };
 }
 
-export function glow(c: Ink, x: number, y: number, r: number, colors: string[]) {
-  const g = c.createRadialGradient(x, y, 0, x, y, r);
-  colors.forEach((color, i) => g.addColorStop(i / (colors.length - 1), color));
-  c.fillStyle = g;
-  c.fillRect(x - r, y - r, r * 2, r * 2);
-}
-
-// Etch the rays and the solar limb just once.
+// Cache the fine cuts so only the orbit markings need to turn.
 export function makeSun() {
-  const c = layer(1600);
+  const r = 384;
+  const c = layer(5 * r);
   const rand = random(157);
-  const r = 320;
-  c.translate(800, 800);
-  glow(c, 0, 0, 800, ["#ffcb52", "#ffac36f2", "#fb921548", "#ff700000"]);
-  glow(c, 0, 0, 445, ["#fffcde", "#fffed0", "#fff29e", "#ffbd4610"]);
+  c.translate(2.5 * r, 2.5 * r);
+  c.strokeStyle = "#fff";
+  c.fillStyle = "#fff";
 
-  for (let i = 0; i < 3600; i++) {
-    c.rotate(rand() * TAU);
+  for (let i = 0; i < 720; i++) {
+    c.rotate(TAU / 720);
+    const spoke = i % 30 === 0;
+    const lobe = (1 + Math.cos(i * TAU / 30)) / 2;
+    const start = r + 14 + 6 * rand();
+    const end = spoke ? r * 2.18 : r + 36 + (80 + 192 * lobe) * rand() ** 1.6;
+    c.globalAlpha = spoke ? 0.9 : 0.27 + 0.66 * rand();
+    c.lineWidth = spoke ? 2.2 : 0.9 + rand() * 1.3;
     c.beginPath();
-    c.moveTo(0, r - 8);
-    c.lineTo(0, r + 8 + 395 * rand() ** 4);
-    c.strokeStyle = i % 3 ? "#ffeaab30" : "#ffb74e60";
-    c.lineWidth = 0.25 + rand() * 1.15;
+    c.moveTo(0, start);
+    c.lineTo(0, end);
     c.stroke();
+    if (i % 5 === 0) {
+      c.beginPath();
+      c.arc(0, end + 10, spoke ? 3.5 : 1.8, 0, TAU);
+      c.fill();
+    }
   }
 
-  for (let i = 0; i < 1400; i++) {
-    c.rotate(rand() * TAU);
-    c.beginPath();
-    c.moveTo(0, r - 9);
-    const h = rand() ** 3 * 52;
-    c.bezierCurveTo(rand() * 18, r + h, rand() * 22, r + h, 12 + rand() * 40, r - 8);
-    c.strokeStyle = "#fff2a947";
-    c.lineWidth = rand() * 2;
-    c.stroke();
-  }
-
+  c.globalAlpha = 1;
+  c.lineWidth = 2;
+  c.beginPath();
+  c.arc(0, 0, r + 9, 0, TAU);
+  c.stroke();
   c.beginPath();
   c.arc(0, 0, r, 0, TAU);
-  const g = c.createRadialGradient(-54, -75, 0, 0, 0, r);
-  g.addColorStop(0, "#ffffed");
-  g.addColorStop(0.76, "#fff8ce");
-  g.addColorStop(0.97, "#ffeaa2");
-  g.addColorStop(1, "#fffde5");
-  c.fillStyle = g;
   c.fill();
   c.clip();
-  for (let i = 0; i < 28000; i++) {
-    const x = rand() * 2 * r - r;
-    const y = rand() * 2 * r - r;
-    const edge = (x * x + y * y) / (r * r);
-    c.fillStyle = i % 3 ? "#fffde450" : "#f799252b";
-    c.fillRect(x, y, rand() * 4 * edge + 1, rand() * 3 * edge + 1);
+
+  // The hatching curves around the limb.
+  c.strokeStyle = "#000";
+  c.fillStyle = "#000";
+  for (let i = 0; i < 1080; i++) {
+    c.rotate(TAU / 1080);
+    const depth = 8 + (0.5 + 0.5 * Math.sin(i * TAU / 1080)) * 34 + 41 * rand() ** 3;
+    c.globalAlpha = 0.35 + rand() * 0.5;
+    c.lineWidth = 0.6 + rand() * 0.85;
+    c.beginPath();
+    c.moveTo(0, r - 3);
+    c.quadraticCurveTo(5, r - depth * 0.55, 0.42 * depth, r - depth);
+    c.stroke();
+    for (let j = 0; j < 5; j++) {
+      const size = rand() * 2;
+      c.fillRect(0, r - rand() ** 3 * r, size, size);
+    }
   }
   return c.canvas;
 }
@@ -83,14 +84,15 @@ export function makeSun() {
 export function orbit(c: Ink, r: number, angle: number) {
   c.save();
   c.rotate(angle);
-  for (const [radius, alpha] of [[1.14, 0.65], [1.18, 0.3], [1.57, 0.4], [2.16, 0.22]]) {
-    c.strokeStyle = `rgba(255,214,144,${alpha})`;
-    c.lineWidth = 0.75;
+  c.strokeStyle = "#fff";
+  c.lineWidth = 0.8;
+  for (const [radius, alpha] of [[1.14, 0.7], [1.18, 0.32], [1.57, 0.46], [2.16, 0.23]]) {
+    c.globalAlpha = alpha;
     c.beginPath();
     c.arc(0, 0, radius * r, 0, TAU);
     c.stroke();
   }
-  c.strokeStyle = "#ffe0a580";
+  c.globalAlpha = 0.6;
   c.beginPath();
   for (let i = 0; i < 120; i++) {
     c.moveTo(0, r * 1.57);
@@ -98,7 +100,8 @@ export function orbit(c: Ink, r: number, angle: number) {
     c.rotate(TAU / 120);
   }
   c.stroke();
-  c.fillStyle = "#ffdfa7";
+  c.globalAlpha = 1;
+  c.fillStyle = "#fff";
   for (let i = 0; i < 8; i++) {
     c.rotate(TAU / 8);
     c.beginPath();

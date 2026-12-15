@@ -60,8 +60,6 @@ a:hover, button:hover {
 
 .sky {
   background: url(/flight/sky.webp) center / 100% 100% no-repeat;
-  transform-origin: 82% 50%;
-  transform: scale(var(--zoom, 1));
 }
 
 .flight {
@@ -296,10 +294,6 @@ footer a:last-child svg {
 
 @media (max-aspect-ratio: 19/20) {
   :root { --gutter: 6.5vw; }
-  .sky {
-    background-size: auto 75%;
-    background-position: 79% 0;
-  }
 
   .masthead { top: 3svh; }
   .insignia { width: clamp(46px, 11.5vw, 68px); }

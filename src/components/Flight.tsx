@@ -46,7 +46,6 @@ export default function Flight() {
         stage.style.setProperty("--drift", `${(title - 1) * 9}vh`);
         stage.style.setProperty("--shade", String(ease(0.74, 0.928, progress)));
         stage.style.setProperty("--cue", String(cue));
-        stage.style.setProperty("--zoom", String(1 + 0.32 * ease(0, 0.48, progress)));
         controls.inert = cue === 0;
         audio.volume = 0.54 * cue;
         if (!cue) audio.pause();
