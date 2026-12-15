@@ -71,7 +71,7 @@ a:hover, button:hover {
   z-index: 1;
   inset: 0;
   pointer-events: none;
-  background: linear-gradient(180deg, #0d0805aa, #0d080555 10%, transparent 21%, transparent 77%, #0d080578 100%);
+  background: linear-gradient(180deg, #0d0805bd, #0d080594 9%, transparent 22%, transparent 77%, #0d080578 100%);
 }
 
 .stage::after {
