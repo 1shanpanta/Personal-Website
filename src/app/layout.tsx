@@ -4,7 +4,7 @@ import "./globals.css";
 const DESCRIPTION =
   "Full-stack developer in Kathmandu. I just like building things.";
 
-const IMAGE = { url: "/og.png?v=3", width: 1200, height: 630, alt: "Ishan Panta, full-stack developer" };
+const IMAGE = { url: "/og.png?v=4", width: 1200, height: 630, alt: "Ishan Panta, full-stack developer" };
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://ishanpanta.com.np"),

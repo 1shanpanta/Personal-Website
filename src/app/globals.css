@@ -355,7 +355,7 @@ h2 {
   .story { height: auto; }
   .stage { position: relative; }
   .portfolio { margin-top: 0; }
-  .sky { background-image: url(/og.png?v=3); }
+  .sky { background-image: url(/og.png?v=4); }
 }
 
 @media (scripting: none) and (min-aspect-ratio: 19/20) {
