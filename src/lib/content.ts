@@ -12,7 +12,7 @@ export const HERO = {
 export const PROJECTS: { name: string; href: string }[] = [
   { name: "ghumify", href: "https://ghumify.com" },
   { name: "kibbits", href: "https://kibbits.app" },
-  { name: "yt-looper", href: "https://ytlooper.vercel.app" },
+  { name: "yt-looper", href: "https://chromewebstore.google.com/detail/ndhhlcgjakhbjjfbkalmabijbijbdmef" },
 ];
 
 export type SocialKey = "github";
